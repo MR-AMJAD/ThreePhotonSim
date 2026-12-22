@@ -1,0 +1,41 @@
+# Tests of ThreePhotonSim on GitHub-hosted runners.  The shared library opticalagent-core is taken from the OpticalAgent repository,
+# because the packages are installed from source and are not on PyPI.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: ThreePhotonSim
+      - uses: actions/checkout@v6
+        with:
+          repository: MR-AMJAD/OpticalAgent
+          path: OpticalAgent
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install from source
+        run: python -m pip install ./OpticalAgent/packages/opticalagent-core ./ThreePhotonSim
+      - name: Run the tests against the installed package
+        working-directory: ThreePhotonSim
+        run: python -m unittest discover -s tests -v

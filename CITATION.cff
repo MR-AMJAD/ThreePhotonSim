@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "ThreePhotonSim"
+abstract: "Vectorial focusing and one-, two- and three-photon excitation point-spread functions."
+authors:
+  - name: "MR-AMJAD"
+version: "0.9.0"
+license: MIT
+repository-code: "https://github.com/MR-AMJAD/ThreePhotonSim"
+keywords:
+  - "optics"
+  - "multiphoton-microscopy"
+  - "three-photon"
+  - "vectorial-diffraction"
+  - "point-spread-function"

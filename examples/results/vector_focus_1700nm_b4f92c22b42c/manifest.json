@@ -1,0 +1,17 @@
+{
+  "core_version": "0.9.0",
+  "engine": "vector_focus",
+  "engine_source_sha256": "32565d7ac6d5e4c2619273ad161b17c3770c78a9707b8bc74aafb4b48cbd6ad3",
+  "files": {
+    "inputs.json": "2cea53d111d50bdd2ddbfd471cb7dd8432edf366846c872f5bdc5262feaaee30",
+    "outputs.json": "8b939e970f6f9887f83335960ff36a0cc8a84113df40457d5ea8db8ed48c6a15"
+  },
+  "inputs_digest": "34ff0443a88bb2d861a35369afa2b86f2997b449e394cd4ae87d3da2885f7813",
+  "origin": "public-core",
+  "outputs_digest": "d0efc1b0d3e151a7f420d6fe58713beb2d202501bf1d8b15e081abadaa0188b9",
+  "package": "threephotonsim",
+  "package_version": "0.9.0",
+  "platform": "Windows",
+  "python": "3.12.4",
+  "schema": "opticalagent.run/1"
+}

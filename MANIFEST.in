@@ -1,0 +1,8 @@
+include LICENSE
+include CHANGELOG.md CITATION.cff CONTRIBUTING.md SECURITY.md
+include DEPENDENCIES.md
+graft docs
+graft tests
+graft examples
+include REFERENCES.md
+global-exclude *.py[co]

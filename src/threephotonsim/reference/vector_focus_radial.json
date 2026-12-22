@@ -1,0 +1,2 @@
+{"engine": "vector_focus", "description": "Synthetic reference: NA 0.95 water immersion, 1300 nm, radial polarisation",
+ "inputs": {"wavelength_nm": 1300, "NA": 0.95, "n_medium": 1.333, "pupil_fill": 1.0, "polarization": "radial", "orders": [1, 3]}}

@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>ThreePhotonSim examples</title><style>body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:960px;margin:2em auto;color:#1d2433}h1{font-size:1.5em}h2{font-size:1.15em;border-bottom:1px solid #d5dae3;padding-bottom:.2em}table{border-collapse:collapse;margin:.5em 0}td,th{border:1px solid #d5dae3;padding:.25em .6em;text-align:left;font-variant-numeric:tabular-nums}th{background:#f2f4f8}.note{color:#5a6475}pre{background:#f6f8fa;padding:.6em;overflow:auto}</style></head><body><h1>ThreePhotonSim examples</h1><p class='note'>Simulation results from synthetic reference parameters unless a value is labelled measured or commercial verification.</p><h2>Assumptions</h2><ul><li>All component values are synthetic reference parameters defined for these examples; none describes a real instrument.</li></ul><h2>vector_focus_1700nm: Synthetic reference: NA 0.95 water immersion, 1700 nm, linear polarisation, fill 1.0</h2><table><tr><th>1P.fwhm_x_um</th><td>1.11796</td></tr><tr><th>1P.fwhm_y_um</th><td>0.98642</td></tr><tr><th>1P.fwhm_z_um</th><td>3.97894</td></tr><tr><th>2P.fwhm_x_um</th><td>0.798839</td></tr><tr><th>2P.fwhm_y_um</th><td>0.706677</td></tr><tr><th>2P.fwhm_z_um</th><td>2.84942</td></tr><tr><th>3P.fwhm_x_um</th><td>0.654581</td></tr><tr><th>3P.fwhm_y_um</th><td>0.5795</td></tr><tr><th>3P.fwhm_z_um</th><td>2.33689</td></tr><tr><th>peak_intensity</th><td>1.18392</td></tr><tr><th>uniform_scalar_reference.fwhm_axial_um</th><td>4.44944</td></tr><tr><th>uniform_scalar_reference.fwhm_lateral_um</th><td>0.920613</td></tr></table><h2>vector_focus_radial: Synthetic reference: NA 0.95 water immersion, 1300 nm, radial polarisation</h2><table><tr><th>1P.fwhm_x_um</th><td>1.55292</td></tr><tr><th>1P.fwhm_y_um</th><td>1.55292</td></tr><tr><th>1P.fwhm_z_um</th><td>3.33564</td></tr><tr><th>3P.fwhm_x_um</th><td>1.1679</td></tr><tr><th>3P.fwhm_y_um</th><td>1.1679</td></tr><tr><th>3P.fwhm_z_um</th><td>1.96391</td></tr><tr><th>peak_intensity</th><td>0.433938</td></tr><tr><th>uniform_scalar_reference.fwhm_axial_um</th><td>3.40251</td></tr><tr><th>uniform_scalar_reference.fwhm_lateral_um</th><td>0.703998</td></tr></table><h2>Model validity</h2><ul><li>homogeneous medium</li><li>ideal aplanatic objective</li></ul><h2>Reproducibility</h2><pre>{
+  &quot;command&quot;: &quot;python -m threephotonsim examples&quot;,
+  &quot;package_version&quot;: &quot;0.9.0&quot;,
+  &quot;runs&quot;: [
+    {
+      &quot;engine&quot;: &quot;vector_focus&quot;,
+      &quot;example&quot;: &quot;vector_focus_1700nm&quot;,
+      &quot;run_folder&quot;: &quot;vector_focus_1700nm_b4f92c22b42c&quot;
+    },
+    {
+      &quot;engine&quot;: &quot;vector_focus&quot;,
+      &quot;example&quot;: &quot;vector_focus_radial&quot;,
+      &quot;run_folder&quot;: &quot;vector_focus_radial_7d09dbb0b529&quot;
+    }
+  ]
+}</pre></body></html>

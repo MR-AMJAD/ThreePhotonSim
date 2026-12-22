@@ -1,0 +1,16 @@
+{
+  "engine": "vector_focus",
+  "inputs": {
+    "NA": 0.95,
+    "aberration_rad": {},
+    "n_medium": 1.333,
+    "orders": [
+      1,
+      3
+    ],
+    "polarization": "radial",
+    "pupil_fill": 1.0,
+    "quadrature": 64,
+    "wavelength_nm": 1300
+  }
+}
