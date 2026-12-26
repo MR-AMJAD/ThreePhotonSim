@@ -2,7 +2,7 @@
 
 **Predict the excitation volume and signal of a three-photon microscope, with polarisation, pupil fill and aberrations included.**
 
-Public Preview 0.9.0 · MIT licence · Python 3.10 or newer · simulation only, no measured data
+Public Preview 0.9.1 · MIT licence · Python 3.10 or newer · simulation only, no measured data
 
 ![Axial sections of the one-, two- and three-photon focus, and the signal left with spherical aberration](docs/images/hero.png)
 
@@ -15,7 +15,13 @@ Public Preview 0.9.0 · MIT licence · Python 3.10 or newer · simulation only, 
 
 ## Quick start
 
-Not on PyPI yet, so install from source. Put this repository and [OpticalAgent](https://github.com/MR-AMJAD/OpticalAgent), which contains the
+Install the release from PyPI in a virtual environment.
+
+```bash
+python -m pip install threephotonsim
+```
+
+To install from source instead, put this repository and [OpticalAgent](https://github.com/MR-AMJAD/OpticalAgent), which contains the
 shared package `opticalagent-core`, side by side in one folder and run there:
 
 ```
@@ -23,7 +29,18 @@ python -m pip install ./OpticalAgent/packages/opticalagent-core ./ThreePhotonSim
 python -m threephotonsim demo --out demo_report
 ```
 
-The second command writes an illustrated report, `demo_report/REPORT.html`. Or calculate
+The second command writes an illustrated report, `demo_report/REPORT.html`.
+
+**Upgrading from 0.9.0:** update this repository, then run in the same environment
+
+```
+python -m pip install ./ThreePhotonSim
+python -c "import threephotonsim; print(threephotonsim.__version__)"
+```
+
+which must print `0.9.1`. It also works with OpticalAgent 0.9.0. The [changelog](CHANGELOG.md) lists the few cases in which earlier results should be calculated again.
+
+As a first example, calculate
 the widths of the focus for one, two and three photons, and the three-photon signal left with 0.5 rad RMS of primary
 spherical aberration:
 
@@ -66,6 +83,31 @@ incident power is highest with a beam radius of about 0.9 pupil radii.*
 brings back almost nothing (47 %), because this Zernike mode already contains a balancing defocus. At 1 rad it is 4 %, or 6 % after refocusing
 by 4.1 µm. The wavefront has to be corrected; moving the sample is not enough.*
 
+## Accuracy far from the focus
+
+![Focal plane with 64 fixed nodes and with adaptive nodes, and the field error against the distance from the axis](docs/images/sampling.png)
+
+*Left: version 0.9.0 with its fixed 64 x 64 quadrature nodes showed false light away from the axis. Middle: the same map now. Right: a fixed number
+of nodes fails suddenly at a certain distance; the adaptive calculation stays near rounding error.*
+
+The number of nodes follows from the region, and the calculation reports its numerical error:
+
+```python
+from threephotonsim.vectorial import Pupil, psf_plane
+
+pupil = Pupil(NA=0.95, n_medium=1.0, wavelength_nm=1030)
+x, y, image, parts, s = psf_plane(pupil, "xy", half_width_um=12, report=True)
+print(f"{s.nr} x {s.nphi} nodes, error below {s.tolerance:.0e} of the largest possible field: {s.converged}")
+```
+
+```text
+64 x 144 nodes, error below 1e-10 of the largest possible field: True
+```
+
+Most results of 0.9.0 stay valid, including the widths and peak values of ordinary beams. Calculate again: maps that reach beyond 7 λ/NA from the axis or
+25 nλ/NA² from the focal plane, or beyond smaller distances with aberration or fewer than 64 nodes; pupil fills below 0.01; and aberrations above 3 rad RMS.
+The [changelog](CHANGELOG.md) has the details.
+
 ## The engineering problem
 
 In a three-photon microscope the signal follows the third power of the focal intensity. Resolution, sectioning and
@@ -101,6 +143,11 @@ azimuthal component is unchanged, and $\sqrt{\cos\theta}$ conserves energy. Aber
 Zernike polynomials, in radians RMS. The excitation of order $n$ is $S_n \propto |\mathbf{E}|^{2n}$. The integral uses
 Gauss-Legendre nodes in $\rho$ and equal steps in $\varphi$.
 
+At a distance $r$ from the axis the integrand holds the harmonics $J_m(v)$ with $v = k_0 \mathrm{NA}\, r$, which are only small for $|m| > v$. The
+angular rule therefore needs more than $v$ steps, plus the harmonics of the aberration; the radial rule needs about a quarter of the phase
+change along the radius. The package starts from these estimates, compares the result at the edge of the region with finer rules and
+adds nodes until the difference is below the tolerance. `sampling.py` explains the details.
+
 A focus without a central maximum has no width. For azimuthal polarisation, and for radial polarisation at lower NA,
 `focal_widths` returns `None` instead of the width of one side of the ring.
 
@@ -111,6 +158,8 @@ A focus without a central maximum has no width. For azimuthal polarisation, and 
 | NA 0.1, uniform pupil, against the scalar limits (lateral 0.514 λ/NA, axial 1.772 nλ/NA²) | within 0.3 % |
 | Field on the axis at NA 0.95 against a separate one-dimensional integral on other nodes | relative difference below 1e-6 |
 | Pupil phase of an axial shift against the shifted focus | relative difference below 1e-9 |
+| Field at ten points up to 40 µm from the axis and 100 µm from the focal plane against one-dimensional integrals with Bessel functions: NA 0.8 to 1.4, five polarisations, pupil fill 0.05, spherical aberration, coma, astigmatism | difference below 1e-11 of the largest possible field |
+| Error estimate against the true error of deliberately coarse rules, 20 cases | the estimate is never too small |
 | Widths and peak with 24 to 128 quadrature nodes | relative change below 1e-12 |
 | Circular polarisation gives equal x and y widths; radial polarisation gives a purely axial field on the axis | passed |
 
@@ -123,12 +172,15 @@ point-spread function. All but the node series are part of the test suite.
 * The transmission loss of real objectives towards the pupil edge is not included.
 * Signal is proportional to $I^n$: no saturation, no pulse length or dispersion, no fluorophore cross-section.
 * The Debye approximation needs a large Fresnel number.
+* The error estimate covers the numerical integration only, not these physical assumptions. It can miss structure in a user-defined pupil phase that is
+  finer than the sampling; pupils with steps converge slowly and are usually refused.
+* The default budget of about one million nodes reaches roughly 290 λ/NA from the axis. Widths are read by linear interpolation between samples.
 * Widths describe the excitation only, not a detection path.
 
 ## Status
 
-Tested on Windows 11 with Python 3.12 and 3.13. Python 3.10 and 3.11, Linux and macOS are not tested yet, and the workflow in
-`.github/workflows` has not run on GitHub. The interface can still change before version 1.0.
+Version 0.9.1 was tested on Windows 11 with Python 3.12 and 3.13. The workflow in `.github/workflows` repeats the tests on Ubuntu and Windows with
+Python 3.10 to 3.13; version 0.9.0 passed it, and the *Actions* tab shows the state of newer versions. macOS is not tested. The interface can still change before version 1.0.
 
 ## Tests
 

@@ -5,7 +5,7 @@ title: "ThreePhotonSim"
 abstract: "Vectorial focusing and one-, two- and three-photon excitation point-spread functions."
 authors:
   - name: "MR-AMJAD"
-version: "0.9.0"
+version: "0.9.1"
 license: MIT
 repository-code: "https://github.com/MR-AMJAD/ThreePhotonSim"
 keywords:

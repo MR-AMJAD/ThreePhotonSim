@@ -7,4 +7,4 @@
 | opticalagent-core >= 0.9, < 0.10 | shared foundation | yes | MIT |
 
 This repository contains no third-party source code, data files, glass catalogues, vendor templates or vendor
-documentation. Its own licence is not selected yet (see README).
+documentation. Its own licence is MIT (see LICENSE).

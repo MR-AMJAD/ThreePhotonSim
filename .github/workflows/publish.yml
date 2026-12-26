@@ -1,0 +1,61 @@
+name: Publish threephotonsim
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact package version to publish
+        required: true
+        type: string
+
+permissions: {}
+concurrency: pypi-threephotonsim
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.repository == 'MR-AMJAD/ThreePhotonSim'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Verify release identity and build from source
+        working-directory: .
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          python - <<'PY'
+          import tomllib, os
+          with open('pyproject.toml','rb') as stream:
+              p = tomllib.load(stream)['project']
+          assert p['name'] == 'threephotonsim' and p['version'] == os.environ['VERSION']
+          assert not any(c.startswith('Private ::') for c in p['classifiers'])
+          PY
+          python -m pip install build twine
+          python -m build
+          python -m twine check --strict dist/*
+          python -m pip install dist/*.whl
+          python -m pip check
+          cd "$RUNNER_TEMP"
+          python -c "import threephotonsim"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: distributions
+          path: ./dist/
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: distributions
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086

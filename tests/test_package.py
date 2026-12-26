@@ -14,7 +14,7 @@ from threephotonsim import cli
 
 PKG = Path(threephotonsim.__file__).resolve().parent
 RESULTS = Path(__file__).resolve().parents[1] / "examples" / "results"
-ALLOWED = {"__future__", "dataclasses", "json", "math", "pathlib", "sys", "typing", "numpy",
+ALLOWED = {"__future__", "dataclasses", "json", "math", "pathlib", "sys", "typing", "warnings", "numpy",
            "opticalagent_core"}
 FAMILY = {"opticalagent", "opticalagent_core", "threephotonsim", "wavefrontlab", "optomechanicaldesigner"}
 
